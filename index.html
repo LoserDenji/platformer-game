@@ -195,11 +195,12 @@
 <div class="touch" aria-label="Touch controls"><button id="tJump" type="button">JUMP</button><button id="tSlide" class="boost" type="button">SLIDE</button></div>
 <section class="overlay" aria-label="Devil Run menu"><div class="keyart"></div><div class="veil"></div><div class="menu-top"><span class="pill">02 / ARCADE ORIGINAL</span><span>MOONLIT RUNNER</span></div><div class="panel"><p class="mobile-title">Devil Run</p><p class="eyebrow">A devil on the run.</p><h1>Outrun the night.</h1><p class="description">Race across moonlit rooftops. Leap the gaps, grab the lanterns, and keep running.</p><div class="actions"><button class="primary" id="start" disabled>Loading art…</button><button class="secondary" id="restart" hidden>Restart</button></div><div class="control-hint">Space / ↑ / W / click / tap jump · jump again for a double jump<br>Hold for a higher leap<br>↓ / S slide · P / Esc pause · R restart · ♫ sound</div></div><div class="menu-foot">DEVIL RUN / AFTER DARK<br>BEST PLAYED WITH THE LIGHTS LOW</div></section>
 <script>'use strict';
-const CFG={"title": "Devil Run", "accent": "#ffd48a", "number": "02", "category": "MOONLIT RUNNER", "kicker": "Devil Run / Nightfall", "eyebrow": "A devil on the run.", "heading": "Outrun the night.", "description": "Race across moonlit rooftops. Leap the gaps, grab the lanterns, and keep running.", "controls": "Space / \u2191 / W / click / tap jump \u00b7 jump again for a double jump<br>Hold for a higher leap<br>\u2193 / S slide", "cta": "Start the run \u2192", "foot": "DEVIL RUN / AFTER DARK", "hint": "CLICK / TAP / SPACE TO JUMP \u00b7 ONE MORE IN THE AIR", "end": "Even devils miss a step.", "pause": "The night will wait. Your run resumes right here.", "stats": [["collected", "Lanterns"], ["distance", "Distance"], ["jumps", "Jumps available"]], "assets": [["village", "village.webp"], ["fox", "fox.webp"], ["lantern", "lantern.webp"], ["roof", "rooftop.webp"], ["csIdle", "chainsawman/Idle.png"], ["csRun", "chainsawman/run.png"], ["csJump", "chainsawman/jump.png"], ["csAttack", "chainsawman/attack.png"], ["csSlide", "chainsawman/slide.png"]], "metadata": "Guide a devil runner across moonlit rooftops. Double-jump the gaps and gather glowing paper lanterns in an endless night run.", "metaControls": "Space / Up / W / click / tap jump \u00b7 hold for height \u00b7 jump again in air \u00b7 Down / S slide \u00b7 P / Esc pause \u00b7 R restart"};
+const CFG={"title": "Devil Run", "accent": "#ffd48a", "number": "02", "category": "MOONLIT RUNNER", "kicker": "Devil Run / Nightfall", "eyebrow": "A devil on the run.", "heading": "Outrun the night.", "description": "Race across moonlit rooftops. Leap the gaps, grab the lanterns, and keep running.", "controls": "Space / \u2191 / W / click / tap jump \u00b7 jump again for a double jump<br>Hold for a higher leap<br>\u2193 / S slide", "cta": "Start the run \u2192", "foot": "DEVIL RUN / AFTER DARK", "hint": "CLICK / TAP / SPACE TO JUMP \u00b7 ONE MORE IN THE AIR", "end": "Even devils miss a step.", "pause": "The night will wait. Your run resumes right here.", "stats": [["collected", "Lanterns"], ["distance", "Distance"], ["jumps", "Jumps available"]], "assets": [["village", "village.webp"], ["fox", "fox.webp"], ["lantern", "lantern.webp"], ["roof", "rooftop.webp"], ["csIdle", "chainsawman/Idle.png"], ["csRun", "chainsawman/run.png"], ["csJump", "chainsawman/jump.png"], ["csAttack", "chainsawman/attack.png"], ["csSlide", "chainsawman/slide.png"], ["obsCar", "postapocalypse-asset-pack/Objects/Vehicles/Rust/Car_4_Rust/Car_4_Rust_Red.png"], ["obsBarrel", "postapocalypse-asset-pack/Objects/Barrel_red_1.png"], ["obsBarricade", "postapocalypse-asset-pack/Objects/Buildable/Wooden/Wooden-wall_Horizontal.png"]], "metadata": "Guide a devil runner across moonlit rooftops. Double-jump the gaps and gather glowing paper lanterns in an endless night run.", "metaControls": "Space / Up / W / click / tap jump \u00b7 hold for height \u00b7 jump again in air \u00b7 Down / S slide \u00b7 P / Esc pause \u00b7 R restart"};
 
-let fox,roofs,lanterns,scroll,speed,collected,jumps,hold,dist,landGlow;
+let fox,roofs,lanterns,obstacles,scroll,speed,collected,jumps,hold,dist,landGlow;
 // Seeded random map: each run gets a new seed; ?seed=N replays a layout.
 let runSeed = 0;
+const obstacleDefs = { car: { key: 'obsCar', scale: 2 }, barrel: { key: 'obsBarrel', scale: 2 }, barricade: { key: 'obsBarricade', scale: 2 } };
 function rng(a, b) {
   runSeed = (runSeed + 0x6D2B79F5) | 0;
   let t = runSeed;
@@ -227,7 +228,28 @@ function addRoof(end) {
              : y - 90 + Math.abs(i - (n - 1) / 2) * 18;
     lanterns.push({ x: lx, y: ly, got: false });
   }
+  spawnObstacles(roof);
   return roof.x + roof.w;
+}
+function spawnObstacles(roof) {
+  const freq = clamp(0.18 + dist / 350, 0.18, 0.78);
+  if (rng(0, 1) >= freq) return;
+  const types = ['car', 'barrel', 'barricade'];
+  const count = (roof.w > 260 && rng(0, 1) < freq * 0.4) ? 2 : 1;
+  const xs = [];
+  for (let i = 0; i < count; i++) {
+    let x = roof.x + 55, tries = 0;
+    do { x = roof.x + rng(55, Math.max(56, roof.w - 55)); tries++; }
+    while (xs.some(v => Math.abs(v - x) < 95) && tries < 12);
+    xs.push(x);
+    const type = types[Math.floor(rng(0, types.length))];
+    const def = obstacleDefs[type];
+    const img = images[def.key];
+    if (!img) return;
+    const w = Math.round(img.width * def.scale);
+    const h = Math.round(img.height * def.scale);
+    obstacles.push({ type, x, y: roof.y - h, w, h, img });
+  }
 }
 function reset() {
   const param = new URLSearchParams(location.search).get('seed');
@@ -238,6 +260,7 @@ function reset() {
   roofs = [{ x: -100, w: Math.max(W * .8, 740), y: H * .73 }];
   lanterns = [{ x: W * .22 + 200, y: H * .73 - 70, got: false },
               { x: W * .22 + 280, y: H * .73 - 94, got: false }];
+  obstacles = [];
   fox = { y: roofs[0].y, vy: 0, ground: true, slide: 0 };
   let e = roofs[0].x + roofs[0].w;
   while (e < W + 1600) e = addRoof(e);
@@ -246,9 +269,10 @@ function jump(){if(jumps>=2)return;fox.slide=0;fox.vy=-455*OG_TUNE.jump;fox.grou
 function slide(){if(state!=='playing')return;if(!fox.ground||fox.slide>0)return;fox.slide=.55;hold=false;burst(W*.22,fox.y-4,'#c8d8ff',12,110);tone(220,.12,'sawtooth',.04,120)}
 function action(k,e){if(k===' '||k==='arrowup'||k==='w'||k==='press')jump();if(k==='arrowdown'||k==='s'||k==='slide')slide();if(k==='release'||(k==='keyup'&&[' ','arrowup','w'].includes(e.key.toLowerCase())))hold=false}
 function update(dt){const old=fox.y;speed=Math.min(365,speed+dt*1.8);if(fox.slide>0)fox.slide=Math.max(0,fox.slide-dt);if(!fox.ground)fox.slide=0;const runSpeed=speed+(fox.slide>0?180:0);scroll+=runSpeed*dt*OG_TUNE.speed;dist=scroll/12;fox.vy+=(hold&&fox.vy<0?1000:1500)*dt*OG_TUNE.gravity;fox.y+=fox.vy*dt;fox.ground=false;const fx=scroll+W*.22;for(const r of roofs){if(fx+20>r.x&&fx-20<r.x+r.w&&old<=r.y+1&&fox.y>=r.y&&fox.vy>=0){if(fox.vy>250){burst(W*.22,r.y,'#ffd9a1',10,90);landGlow=.3;tone(170,.04,'sine',.025,100)}fox.y=r.y;fox.vy=0;fox.ground=true;jumps=0;break}}
-for(const l of lanterns){const ly=fox.slide>0?fox.y-22:fox.y-38;if(!l.got&&Math.abs(l.x-fx)<40&&Math.abs(l.y-ly)<52){l.got=true;collected++;burst(l.x-scroll,l.y,'#ffd178',22,160);floatText(l.x-scroll,l.y-25,'+1 LANTERN','#ffdb91');tone(650+collected%4*110,.13,'sine',.055,1300)}}while(roofs[roofs.length-1].x+roofs[roofs.length-1].w<scroll+W+600)addRoof(roofs[roofs.length-1].x+roofs[roofs.length-1].w);roofs=roofs.filter(r=>r.x+r.w>scroll-150);lanterns=lanterns.filter(l=>l.x>scroll-100);landGlow=Math.max(0,landGlow-dt);if(fox.y>H+100)end(`${collected} lanterns carried · ${Math.floor(dist)} m crossed. The moonlit rooftops are waiting.`)}
+for(const o of obstacles){const ol=o.x-o.w/2,orr=o.x+o.w/2;if(fx+18>ol&&fx-18<orr&&fox.y>o.y+4&&fox.y-40<o.y+o.h-4){end(`${collected} lanterns carried · ${Math.floor(dist)} m crossed. An obstacle stopped the run.`);return}}for(const l of lanterns){const ly=fox.slide>0?fox.y-22:fox.y-38;if(!l.got&&Math.abs(l.x-fx)<40&&Math.abs(l.y-ly)<52){l.got=true;collected++;burst(l.x-scroll,l.y,'#ffd178',22,160);floatText(l.x-scroll,l.y-25,'+1 LANTERN','#ffdb91');tone(650+collected%4*110,.13,'sine',.055,1300)}}while(roofs[roofs.length-1].x+roofs[roofs.length-1].w<scroll+W+600)addRoof(roofs[roofs.length-1].x+roofs[roofs.length-1].w);roofs=roofs.filter(r=>r.x+r.w>scroll-150);lanterns=lanterns.filter(l=>l.x>scroll-100);obstacles=obstacles.filter(o=>o.x>scroll-100);landGlow=Math.max(0,landGlow-dt);if(fox.y>H+100)end(`${collected} lanterns carried · ${Math.floor(dist)} m crossed. The moonlit rooftops are waiting.`)}
 function draw(){const iw=H*16/9,offset=(scroll*.12)%iw;ctx.imageSmoothingEnabled=false;ctx.drawImage(images.village,-offset,0,iw,H);ctx.drawImage(images.village,iw-offset,0,iw,H);ctx.fillStyle='#19152b22';ctx.fillRect(0,0,W,H);for(let i=0;i<30;i++){const x=((i*117-scroll*.24)%W+W)%W,y=(i*77)%H+Math.sin(clock+i)*12;glow(x,y,9,'#ffd18517');ctx.fillStyle='#ffe8a499';ctx.fillRect(x,y,2,2)}
 for(const r of roofs){const sx=r.x-scroll;if(sx>W||sx+r.w<0)continue;ctx.fillStyle='#15162d';ctx.fillRect(sx,r.y+15,r.w,H-r.y);for(let x=sx;x<sx+r.w;x+=200){const w=Math.min(200,sx+r.w-x);ctx.drawImage(images.roof,0,0,images.roof.width*w/200,images.roof.height,x,r.y-9,w,165)}ctx.fillStyle='#676079';ctx.fillRect(sx-4,r.y-4,r.w+8,5);ctx.fillStyle='#d6a277';ctx.fillRect(sx-4,r.y-4,r.w+8,2);for(let q=10;q<r.w;q+=25)line(sx+q,r.y+2,sx+q-8,r.y+12,'#302b46',2);ctx.fillStyle='#0d112438';ctx.fillRect(sx,r.y+70,r.w,H-r.y)}
+for(const o of obstacles){const sx=o.x-scroll;if(sx+o.w/2<0||sx-o.w/2>W)continue;ctx.fillStyle='#090f2666';ctx.beginPath();ctx.ellipse(sx,o.y+o.h+3,o.w*.42,4,0,0,Math.PI*2);ctx.fill();ctx.imageSmoothingEnabled=false;ctx.drawImage(o.img,sx-o.w/2,o.y,o.w,o.h)}
 for(const l of lanterns){if(l.got)continue;const sx=l.x-scroll,y=l.y+Math.sin(clock*2+l.x)*4;if(sx< -40||sx>W+40)continue;glow(sx,y,65,'#ffba4e22');sprite('lantern',sx,y,29,45)}const fx=W*.22;glow(fx,fox.y-30,85,'#ffbf6420');ctx.fillStyle='#090f2666';ctx.beginPath();ctx.ellipse(fx,fox.y+5,32,5,0,0,Math.PI*2);ctx.fill();const bob=fox.ground?Math.sin(clock*24)*2:0;const sliding=fox.slide>0&&fox.ground;const csSheet=state==='playing'?(fox.ground?(sliding?'csSlide':'csRun'):'csJump'):'csIdle';const csFrames=csSheet==='csRun'?8:csSheet==='csJump'?9:csSheet==='csSlide'?7:6;const csImg=images[csSheet];const csFw=csImg?csImg.width/csFrames:69;const csFh=csImg?csImg.height:44;const csFrame=csSheet==='csRun'?Math.floor(clock*12)%csFrames:csSheet==='csJump'?Math.floor(clock*8)%csFrames:csSheet==='csSlide'?Math.floor(clock*16)%csFrames:Math.floor(clock*6)%csFrames;ctx.save();if(sliding){ctx.translate(fx,fox.y-22);if(csImg)ctx.drawImage(csImg,csFrame*csFw,0,csFw,csFh,-56,-28,112,58)}else{ctx.translate(fx,fox.y-35+bob);if(!fox.ground)ctx.rotate(clamp(fox.vy*.00015,-.1,.1));if(csImg)ctx.drawImage(csImg,csFrame*csFw,0,csFw,csFh,-52,-36,104,73)}ctx.restore();if(landGlow)glow(fx,fox.y,50,'#ffd78b44');ctx.imageSmoothingEnabled=true;
 for(let i=0;i<8;i++){const x=((i*271-scroll*.65)%W+W)%W,y=(clock*16+i*95)%H;ctx.save();ctx.translate(x,y);ctx.rotate(clock+i);ctx.fillStyle='#efb6a873';ctx.beginPath();ctx.ellipse(0,0,4,2,0,0,7);ctx.fill();ctx.restore()}}
 function hud(){document.querySelector('#collected').textContent=String(collected).padStart(2,'0');document.querySelector('#distance').textContent=Math.floor(dist)+' m';document.querySelector('#jumps').textContent='◆'.repeat(2-jumps)+'◇'.repeat(jumps)}
