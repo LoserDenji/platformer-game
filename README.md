@@ -1,5 +1,7 @@
 # Lantern Hop
 
+Play: https://loserdenji.github.io/platformer-game/
+
 A pixel platformer. Guide a scarf-wearing fox across moonlit rooftops. Double-jump the gaps and gather glowing paper lanterns in an endless night run.
 
 ## Play
@@ -34,6 +36,10 @@ The game supports alternate looks. Add `?skin=xmas`, `?skin=space`, or `?skin=se
 - `heroes/` — selectable hero sprites.
 - `cover.webp` — cover image.
 - `.github/workflows/deploy.yml` — GitHub Pages deploy workflow.
+
+## Credits
+
+Character sprite: "FreeChainsawman" by murasakiao (https://murasakiao.itch.io/chainsaw-man-sprite). Used under the asset's license (personal and commercial use, modification allowed; no redistribution or resale).
 
 ## Deploy
 
