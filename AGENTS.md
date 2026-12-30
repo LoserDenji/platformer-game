@@ -15,7 +15,7 @@ This file guides any agent or contributor working on this repository.
 - `index.html` — the whole game: markup, styles, and game logic.
 - `sdk.js` — the 1-click remix adapter used by the Studio. Do not edit unless the remix contract changes.
 - `game.json` — game metadata used by the platform (title, skins, params, i18n).
-- `assets/` — base art: `fox.webp`, `lantern.webp`, `rooftop.webp`, `village.webp`.
+- `assets/` — base art: `fox.webp`, `lantern.webp`, `rooftop.webp`, `village.webp`, plus `assets/chainsawman/`, `assets/apocalypse-character-pack/`, and `assets/postapocalypse-asset-pack/`.
 - `skins/` — alternate looks (`xmas`, `space`, `sea`), each with its own `assets/`.
 - `themes/` — theme thumbnails (`original.webp`, `xmas.webp`, `space.webp`, `sea.webp`).
 - `heroes/` — selectable hero sprites (`h0.webp`, `h1.webp`).
