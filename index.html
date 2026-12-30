@@ -209,8 +209,11 @@ function rng(a, b) {
 }
 function addRoof(end) {
   const prev = roofs[roofs.length - 1];
-  const gap = Math.min(rng(92, 145) * OG_TUNE.gap, 210); // cap so early, slow runs stay clearable
-  const y = prev ? clamp(prev.y + rng(-24, 24), H * .64, H * .76) : H * .73;
+  const wide = rng(0, 1) < 0.18; // occasional wider gaps that need a double jump
+  const gap = wide
+    ? Math.min(rng(220, 260) * OG_TUNE.gap, 270)
+    : Math.min(rng(92, 145) * OG_TUNE.gap, 210);
+  const y = prev ? clamp(prev.y + rng(wide ? -10 : -24, wide ? 10 : 24), H * .64, H * .76) : H * .73;
   const kind = rng(0, 1);
   const w = kind < .2 ? rng(190, 280) : kind < .85 ? rng(320, 530) : rng(560, 760);
   const roof = { x: end + gap, w, y };
