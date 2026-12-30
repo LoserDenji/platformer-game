@@ -2,7 +2,7 @@
 
 Play: https://loserdenji.github.io/platformer-game/
 
-A pixel platformer. Guide a devil runner across moonlit rooftops. Double-jump the gaps and gather glowing paper lanterns in an endless night run.
+A pixel platformer. Guide a devil runner through a moonlit city. Double-jump for lanterns and keep running in an endless night run.
 
 ## Play
 
