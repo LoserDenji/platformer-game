@@ -42,7 +42,6 @@ The game supports alternate looks. Add `?skin=xmas`, `?skin=space`, or `?skin=se
 
 Character sprite: "FreeChainsawman" by murasakiao (https://murasakiao.itch.io/chainsaw-man-sprite). Used under the asset's license (personal and commercial use, modification allowed; no redistribution or resale).
 
-Apocalypse Character Pack by cuddle-bug (https://cuddle-bug.itch.io/apocalypse). Commercial and non-commercial use allowed; modifications allowed; redistribution or resale prohibited.
 
 Post-Apocalyptic Pixel Art Asset Pack by TheLazyStone (https://thelazystone.itch.io/post-apocalypse-pixel-art-asset-pack). Free for non-commercial use; commercial use requires payment; redistribution prohibited.
 
