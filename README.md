@@ -17,6 +17,7 @@ Then open http://127.0.0.1:3001.
 ## Controls
 
 - Space / Up / W / click / tap: jump. Hold for more height. Press again in the air for a double jump.
+- Down / S / on-screen SLIDE button: slide (short speed boost).
 - P / Esc: pause.
 - R: restart.
 - Sound button: mute and unmute.
