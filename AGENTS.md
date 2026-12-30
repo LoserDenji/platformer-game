@@ -4,7 +4,7 @@ This file guides any agent or contributor working on this repository.
 
 ## Repo overview
 
-`platformer-game` is a single-page browser game called **Lantern Hop**. A pixel fox runs across moonlit rooftops, double-jumps gaps, and collects paper lanterns in an endless night run.
+`platformer-game` is a single-page browser game called **Devil Run**. A devil runner races across moonlit rooftops, double-jumps gaps, and collects paper lanterns in an endless night run.
 
 - There is no build step and no backend. The game is plain HTML, CSS, and JavaScript in `index.html`.
 - The game is hosted on GitHub Pages. Deployment runs from `.github/workflows/deploy.yml` on every push to `main`.
