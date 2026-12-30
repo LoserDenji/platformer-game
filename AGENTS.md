@@ -15,7 +15,7 @@ This file guides any agent or contributor working on this repository.
 - `index.html` — the whole game: markup, styles, and game logic.
 - `sdk.js` — the 1-click remix adapter used by the Studio. Do not edit unless the remix contract changes.
 - `game.json` — game metadata used by the platform (title, skins, params, i18n).
-- `assets/` — base art: `fox.webp`, `lantern.webp`, `rooftop.webp`, `village.webp`, plus `assets/chainsawman/`, `assets/apocalypse-character-pack/`, and `assets/postapocalypse-asset-pack/`.
+- `assets/` — base art: `fox.webp`, `lantern.webp`, `rooftop.webp`, `village.webp`, plus `assets/chainsawman/` and `assets/postapocalypse-asset-pack/`.
 - `skins/` — alternate looks (`xmas`, `space`, `sea`), each with its own `assets/`.
 - `themes/` — theme thumbnails (`original.webp`, `xmas.webp`, `space.webp`, `sea.webp`).
 - `heroes/` — selectable hero sprites (`h0.webp`, `h1.webp`).
@@ -52,4 +52,4 @@ Every change must keep the game playable on both desktop and mobile (touch scree
 - There is no build step. Edit `index.html` directly.
 - Keep all game logic in front-end code so it works on GitHub Pages.
 - The seeded map generator uses `?seed=N` to replay a layout. Keep that working.
-- Before creating any new art, inspect the existing asset packs in `assets/` (`chainsawman`, `apocalypse-character-pack`, `postapocalypse-asset-pack`) and reuse or adapt their sprites first.
+- Before creating any new art, inspect the existing asset packs in `assets/` (`chainsawman`, `postapocalypse-asset-pack`) and reuse or adapt their sprites first.
