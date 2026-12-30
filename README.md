@@ -43,4 +43,4 @@ Character sprite: "FreeChainsawman" by murasakiao (https://murasakiao.itch.io/ch
 
 ## Deploy
 
-Pushes to `main` trigger the GitHub Pages deploy workflow. In the repo settings, set Pages source to **GitHub Actions**. The live URL is `https://<owner>.github.io/platformer-game/`.
+Pushes to `main` trigger the GitHub Pages deploy workflow. In the repo settings, set Pages source to **GitHub Actions**. The live URL is `https://loserdenji.github.io/platformer-game/`.
