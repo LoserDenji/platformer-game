@@ -248,11 +248,77 @@ function spawnObstacles(roof) {
     obstacles.push({ type, x, y: roof.y - h, w, h, img });
   }
 }
-function drawBuildings(g){
-for(let i=0;i<12;i++){const seed=i*131+17;const type=seed%6;const base=H*.78;const bw=120+(seed%160);const bh=90+((seed*9)%190);const x=((i*283)%bgW+bgW)%bgW-280;const colors=['#1a1826','#211f31','#29243a','#1e1c2a','#242033'];g.fillStyle=colors[seed%colors.length];let mainX=x,mainW=bw,mainH=bh,topY=base-bh;if(type===0){g.fillRect(x,base-bh,bw,bh)}else if(type===1){const h1=Math.floor(bh*.64),h2=bh-h1,w2=Math.floor(bw*.42);g.fillRect(x,base-h1,bw,h1);g.fillRect(x+bw-w2-8,base-h1-h2,w2,h2);mainX=x;mainW=bw;mainH=h1;topY=base-h1-h2}else if(type===2){const w1=Math.floor(bw*.5),w2=bw-w1-10,h2=Math.floor(bh*.7);g.fillRect(x,base-bh,w1,bh);g.fillRect(x+w1+10,base-h2,w2,h2);mainX=x;mainW=w1;mainH=bh;topY=base-bh}else if(type===3){const w=Math.floor(bw*.34);g.fillRect(x,base-(bh+34),w,bh+34);g.fillRect(x+w+8,base-Math.floor(bh*.55),Math.floor(bw*.42),Math.floor(bh*.55));mainX=x;mainW=w;mainH=bh+34;topY=base-mainH}else if(type===4){const h1=Math.floor(bh*.5),h2=bh-h1,w2=Math.floor(bw*.68);g.fillRect(x,base-h1,bw,h1);g.fillRect(x+Math.floor((bw-w2)/2),base-h1-h2,w2,h2);g.fillRect(x+Math.floor(bw*.15),base-h1-Math.floor(h2*.35),Math.floor(bw*.25),Math.floor(h2*.35));mainX=x+Math.floor((bw-w2)/2);mainW=w2;mainH=h2;topY=base-h1-h2}else{const w1=Math.floor(bw*.78),h1=Math.floor(bh*.45);g.fillRect(x,base-h1,w1,h1);g.fillRect(x+Math.floor((bw-w1)/2),base-bh,w1,bh-h1);mainX=x+Math.floor((bw-w1)/2);mainW=w1;mainH=bh-h1;topY=base-bh}g.fillStyle='#0f0e18';g.fillRect(mainX,topY,mainW,6+(seed%7));g.imageSmoothingEnabled=false;if(seed%3===0&&images.bldAntenna)g.drawImage(images.bldAntenna,mainX+Math.floor(mainW/2)-14,topY-30,28,30);else if(seed%4===0&&images.bldAntenna2)g.drawImage(images.bldAntenna2,mainX+mainW-24,topY-28,20,28);if(seed%5===0&&images.bldHvac)g.drawImage(images.bldHvac,mainX+mainW-38,topY-20,30,22);if(seed%7===0&&images.bldRoofHole)g.drawImage(images.bldRoofHole,mainX+8,topY+2,22,14);const winW=7+(seed%3);const winH=9+(seed%4);const gapX=16+(seed%8);const gapY=18+(seed%7);for(let wy=topY+10;wy<base-14;wy+=gapY)for(let wx=mainX+8;wx<mainX+mainW-8;wx+=gapX){g.fillStyle=((wx*3+wy*5+i)%9===0)?'#d9a45a99':'#0a0913';g.fillRect(wx,wy,winW,winH)}const doorX=mainX+Math.floor(mainW/2)-16;if(seed%2===0&&images.bldEntrance)g.drawImage(images.bldEntrance,doorX,base-54,62,54);else if(images.bldDoor)g.drawImage(images.bldDoor,doorX,base-50,32,50);else{g.fillStyle='#08070f';g.fillRect(doorX+4,base-18,24,18)}if(mainW>125&&seed%2===0&&images.bldAwningBlue)g.drawImage(images.bldAwningBlue,doorX-32,base-78,96,24);else if(mainW>105&&seed%5===0&&images.bldAwningOrange)g.drawImage(images.bldAwningOrange,doorX-24,base-76,72,24);if(seed%4===0&&images.bldBalcony)g.drawImage(images.bldBalcony,mainX+8,topY+Math.floor(mainH*.32),60,48);else if(seed%6===0&&images.bldBalconyRight)g.drawImage(images.bldBalconyRight,mainX+mainW-68,topY+Math.floor(mainH*.34),60,48);if(seed%6===0&&images.bldAirVent)g.drawImage(images.bldAirVent,mainX+mainW-24,base-38,20,14);if(seed%7===0&&images.bldDuct)g.drawImage(images.bldDuct,mainX+8,topY+12,18,20);if(seed%8===0&&images.bldPoster)g.drawImage(images.bldPoster,mainX+12,base-62,20,19);if(seed%9===0&&images.bldDestroyed)g.drawImage(images.bldDestroyed,mainX+12,topY+8,28,26);else if(seed%10===0&&images.bldDestroyedFlat)g.drawImage(images.bldDestroyedFlat,mainX+mainW-34,topY+12,24,21);if(seed%4===0&&images.bldSign&&mainW>150)g.drawImage(images.bldSign,doorX+34,base-52,14,50);if(seed%11===0&&images.bldLadder&&mainH>140)g.drawImage(images.bldLadder,mainX-8,topY+8,16,Math.min(mainH-16,112));}
-
+function buildingRow(){
+  const list=[];
+  let x=0, i=0;
+  while(x<W+720){
+    const seed=i*131+17;
+    const bw=190+(seed%150);
+    const bh=210+((seed*9)%200);
+    list.push({x,seed,bw,bh});
+    x+=bw+(10+(seed%14));
+    i++;
+  }
+  return {list,width:x};
 }
-function buildBackdrop(){bgW=Math.round(W+560);bgCanvas=document.createElement('canvas');bgCanvas.width=bgW;bgCanvas.height=Math.round(H);bgCtx=bgCanvas.getContext('2d');bgCtx.clearRect(0,0,bgW,H);drawBuildings(bgCtx)}
+function drawBuildings(g,list){
+  const base=H*.78;
+  g.imageSmoothingEnabled=false;
+  for(const B of list){
+    const {seed,bw,bh}=B;
+    let x=B.x;
+    const type=seed%6;
+    const colors=['#2b2438','#33293f','#3a2d45','#2f2a3e','#3d3149','#28253a'];
+    g.fillStyle=colors[seed%colors.length];
+    let mainX=x,mainW=bw,mainH=bh,topY=base-bh;
+    if(type===0){g.fillRect(x,base-bh,bw,bh)}
+    else if(type===1){const h1=Math.floor(bh*.64),h2=bh-h1,w2=Math.floor(bw*.42);g.fillRect(x,base-h1,bw,h1);g.fillRect(x+bw-w2-8,base-h1-h2,w2,h2);mainX=x;mainW=bw;mainH=h1;topY=base-h1-h2}
+    else if(type===2){const w1=Math.floor(bw*.5),w2=bw-w1-10,h2=Math.floor(bh*.7);g.fillRect(x,base-bh,w1,bh);g.fillRect(x+w1+10,base-h2,w2,h2);mainX=x;mainW=w1;mainH=bh;topY=base-bh}
+    else if(type===3){const w=Math.floor(bw*.34);g.fillRect(x,base-(bh+34),w,bh+34);g.fillRect(x+w+8,base-Math.floor(bh*.55),Math.floor(bw*.42),Math.floor(bh*.55));mainX=x;mainW=w;mainH=bh+34;topY=base-mainH}
+    else if(type===4){const h1=Math.floor(bh*.5),h2=bh-h1,w2=Math.floor(bw*.68);g.fillRect(x,base-h1,bw,h1);g.fillRect(x+Math.floor((bw-w2)/2),base-h1-h2,w2,h2);g.fillRect(x+Math.floor(bw*.15),base-h1-Math.floor(h2*.35),Math.floor(bw*.25),Math.floor(h2*.35));mainX=x+Math.floor((bw-w2)/2);mainW=w2;mainH=h2;topY=base-h1-h2}
+    else{const w1=Math.floor(bw*.78),h1=Math.floor(bh*.45);g.fillRect(x,base-h1,w1,h1);g.fillRect(x+Math.floor((bw-w1)/2),base-bh,w1,bh-h1);mainX=x+Math.floor((bw-w1)/2);mainW=w1;mainH=bh-h1;topY=base-bh}
+    // roof cap
+    g.fillStyle='#15131f';g.fillRect(mainX,topY,mainW,8+(seed%7));
+    g.fillStyle='#4a4260';g.fillRect(mainX,topY,mainW,2);
+    // facade shading: vertical brick rhythm
+    g.fillStyle='#0a091322';
+    for(let bx=mainX+14;bx<mainX+mainW-4;bx+=22)g.fillRect(bx,topY+10,1,mainH-12);
+    g.imageSmoothingEnabled=false;
+    // roof details
+    if(seed%3===0&&images.bldAntenna)g.drawImage(images.bldAntenna,mainX+Math.floor(mainW/2)-17,topY-36,34,36);
+    else if(seed%4===0&&images.bldAntenna2)g.drawImage(images.bldAntenna2,mainX+mainW-30,topY-34,26,34);
+    if(seed%5===0&&images.bldHvac)g.drawImage(images.bldHvac,mainX+mainW-48,topY-26,38,28);
+    if(seed%7===0&&images.bldRoofHole)g.drawImage(images.bldRoofHole,mainX+10,topY+2,28,18);
+    // windows
+    const winW=10+(seed%4);const winH=14+(seed%5);const gapX=26+(seed%10);const gapY=24+(seed%9);
+    for(let wy=topY+16;wy<base-20;wy+=gapY)for(let wx=mainX+12;wx<mainX+mainW-14;wx+=gapX){
+      const lit=((wx*3+wy*5+seed)%6===0);
+      g.fillStyle=lit?'#ffd48a':'#0e0d19';
+      g.fillRect(wx,wy,winW,winH);
+      if(lit){g.fillStyle='#ffba4e33';g.fillRect(wx-2,wy-2,winW+4,winH+4)}
+      g.fillStyle='#1a1728';g.fillRect(wx,wy,winW,1);g.fillRect(wx,wy+Math.floor(winH/2),winW,1);
+    }
+    // door / entrance
+    const doorX=mainX+Math.floor(mainW/2)-22;
+    if(seed%2===0&&images.bldEntrance)g.drawImage(images.bldEntrance,doorX-10,base-72,84,72);
+    else if(images.bldDoor)g.drawImage(images.bldDoor,doorX,base-68,44,68);
+    else{g.fillStyle='#08070f';g.fillRect(doorX+4,base-24,36,24)}
+    if(mainW>125&&seed%2===0&&images.bldAwningBlue)g.drawImage(images.bldAwningBlue,doorX-40,base-102,124,30);
+    else if(mainW>105&&seed%5===0&&images.bldAwningOrange)g.drawImage(images.bldAwningOrange,doorX-26,base-98,96,28);
+    // balcony
+    if(seed%4===0&&images.bldBalcony)g.drawImage(images.bldBalcony,mainX+10,topY+Math.floor(mainH*.30),76,60);
+    else if(seed%6===0&&images.bldBalconyRight)g.drawImage(images.bldBalconyRight,mainX+mainW-86,topY+Math.floor(mainH*.32),76,60);
+    // small details
+    if(seed%6===0&&images.bldAirVent)g.drawImage(images.bldAirVent,mainX+mainW-32,base-46,26,18);
+    if(seed%7===0&&images.bldDuct)g.drawImage(images.bldDuct,mainX+10,topY+14,24,26);
+    if(seed%8===0&&images.bldPoster)g.drawImage(images.bldPoster,mainX+14,base-80,26,24);
+    if(seed%9===0&&images.bldDestroyed)g.drawImage(images.bldDestroyed,mainX+14,topY+10,36,34);
+    else if(seed%10===0&&images.bldDestroyedFlat)g.drawImage(images.bldDestroyedFlat,mainX+mainW-44,topY+14,32,28);
+    if(seed%4===0&&images.bldSign&&mainW>150)g.drawImage(images.bldSign,doorX+46,base-68,18,64);
+    if(seed%11===0&&images.bldLadder&&mainH>140)g.drawImage(images.bldLadder,mainX-10,topY+10,20,Math.min(mainH-16,140));
+  }
+}
+function buildBackdrop(){const row=buildingRow();bgW=row.width;bgCanvas=document.createElement('canvas');bgCanvas.width=Math.round(bgW);bgCanvas.height=Math.round(H);bgCtx=bgCanvas.getContext('2d');bgCtx.clearRect(0,0,bgW,H);drawBuildings(bgCtx,row.list)}
 function reset() {
   const param = new URLSearchParams(location.search).get('seed');
   runSeed = (param !== null && param !== '' && isFinite(+param))
@@ -274,12 +340,12 @@ function action(k,e){if(k===' '||k==='arrowup'||k==='w'||k==='press')jump();if(k
 function update(dt){const old=fox.y;speed=Math.min(365,speed+dt*1.8);if(fox.slide>0)fox.slide=Math.max(0,fox.slide-dt);if(!fox.ground)fox.slide=0;const runSpeed=speed+(fox.slide>0?180:0);scroll+=runSpeed*dt*OG_TUNE.speed;dist=scroll/12;fox.vy+=(hold&&fox.vy<0?1000:1500)*dt*OG_TUNE.gravity;fox.y+=fox.vy*dt;fox.ground=false;const fx=scroll+W*.22;for(const r of roofs){if(fx+20>r.x&&fx-20<r.x+r.w&&old<=r.y+1&&fox.y>=r.y&&fox.vy>=0){if(fox.vy>250){burst(W*.22,r.y,'#ffd9a1',10,90);landGlow=.3;tone(170,.04,'sine',.025,100)}fox.y=r.y;fox.vy=0;fox.ground=true;jumps=0;break}}
 for(const o of obstacles){const ol=o.x-o.w/2,orr=o.x+o.w/2;if(fx+18>ol&&fx-18<orr&&fox.y>o.y+4&&fox.y-40<o.y+o.h-4){end(`${collected} lanterns carried · ${Math.floor(dist)} m crossed. An obstacle stopped the run.`);return}}for(const l of lanterns){const ly=fox.slide>0?fox.y-22:fox.y-38;if(!l.got&&Math.abs(l.x-fx)<40&&Math.abs(l.y-ly)<52){l.got=true;collected++;burst(l.x-scroll,l.y,'#ffd178',22,160);floatText(l.x-scroll,l.y-25,'+1 LANTERN','#ffdb91');tone(650+collected%4*110,.13,'sine',.055,1300)}}while(roofs[roofs.length-1].x+roofs[roofs.length-1].w<scroll+W+600)addRoof(roofs[roofs.length-1].x+roofs[roofs.length-1].w);roofs=roofs.filter(r=>r.x+r.w>scroll-150);lanterns=lanterns.filter(l=>l.x>scroll-100);obstacles=obstacles.filter(o=>o.x>scroll-100);landGlow=Math.max(0,landGlow-dt);if(fox.y>H+100)end(`${collected} lanterns carried · ${Math.floor(dist)} m crossed. The moonlit rooftops are waiting.`)}
 function draw(){const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#1a1b2e');sky.addColorStop(.55,'#3a3242');sky.addColorStop(1,'#6b5142');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
-for(let i=0;i<70;i++){const x=((i*173-scroll*.05)%W+W)%W,y=(i*97)%(H*.55);const s=(i%5===0)?2:1;ctx.fillStyle='#d8c9a8'+(i%3===0?'66':'33');ctx.fillRect(x,y,s,s)}
-if(bgCanvas){const bo=(scroll*.12)%bgW;ctx.drawImage(bgCanvas,-bo,0);ctx.drawImage(bgCanvas,bgW-bo,0)}ctx.fillStyle='#15141f';ctx.fillRect(0,H*.78,W,H*.22);
+for(let i=0;i<70;i++){const x=(i*173)%W,y=(i*97)%(H*.55);const s=(i%5===0)?2:1;ctx.fillStyle='#d8c9a8'+(i%3===0?'66':'33');ctx.fillRect(x,y,s,s)}
+if(bgCanvas){const bo=(scroll)%bgW;ctx.drawImage(bgCanvas,-bo,0);ctx.drawImage(bgCanvas,bgW-bo,0)}ctx.fillStyle='#15141f';ctx.fillRect(0,H*.78,W,H*.22);
 for(const r of roofs){const sx=r.x-scroll;if(sx>W||sx+r.w<0)continue;ctx.fillStyle='#2b2a36';ctx.fillRect(sx,r.y,r.w,H-r.y);ctx.fillStyle='#4a4756';ctx.fillRect(sx,r.y-5,r.w,5);ctx.fillStyle='#6b6678';ctx.fillRect(sx,r.y-5,r.w,2);for(let q=14;q<r.w;q+=46){ctx.fillStyle='#1d1c27';ctx.fillRect(sx+q,r.y+12,30,5);ctx.fillStyle='#3a3847';ctx.fillRect(sx+q,r.y+22,18,3)}ctx.fillStyle='#0d0c1433';ctx.fillRect(sx,r.y+60,r.w,H-r.y)}
 for(const o of obstacles){const sx=o.x-scroll;if(sx+o.w/2<0||sx-o.w/2>W)continue;ctx.fillStyle='#090f2666';ctx.beginPath();ctx.ellipse(sx,o.y+o.h+3,o.w*.42,4,0,0,Math.PI*2);ctx.fill();ctx.imageSmoothingEnabled=false;ctx.drawImage(o.img,sx-o.w/2,o.y,o.w,o.h)}
 for(const l of lanterns){if(l.got)continue;const sx=l.x-scroll,y=l.y+Math.sin(clock*2+l.x)*4;if(sx< -40||sx>W+40)continue;glow(sx,y,65,'#ffba4e22');sprite('lantern',sx,y,29,45)}const fx=W*.22;glow(fx,fox.y-30,85,'#ffbf6420');ctx.fillStyle='#090f2666';ctx.beginPath();ctx.ellipse(fx,fox.y+5,32,5,0,0,Math.PI*2);ctx.fill();const bob=fox.ground?Math.sin(clock*24)*2:0;const sliding=fox.slide>0&&fox.ground;const csSheet=state==='playing'?(fox.ground?(sliding?'csSlide':'csRun'):'csJump'):'csIdle';const csFrames=csSheet==='csRun'?8:csSheet==='csJump'?9:csSheet==='csSlide'?7:6;const csImg=images[csSheet];const csFw=csImg?csImg.width/csFrames:69;const csFh=csImg?csImg.height:44;const csFrame=csSheet==='csRun'?Math.floor(clock*12)%csFrames:csSheet==='csJump'?Math.floor(clock*8)%csFrames:csSheet==='csSlide'?Math.floor(clock*16)%csFrames:Math.floor(clock*6)%csFrames;ctx.save();if(sliding){ctx.translate(fx,fox.y-22);if(csImg)ctx.drawImage(csImg,csFrame*csFw,0,csFw,csFh,-56,-28,112,58)}else{ctx.translate(fx,fox.y-35+bob);if(!fox.ground)ctx.rotate(clamp(fox.vy*.00015,-.1,.1));if(csImg)ctx.drawImage(csImg,csFrame*csFw,0,csFw,csFh,-52,-36,104,73)}ctx.restore();if(landGlow)glow(fx,fox.y,50,'#ffd78b44');ctx.imageSmoothingEnabled=true;
-for(let i=0;i<8;i++){const x=((i*271-scroll*.65)%W+W)%W,y=(clock*16+i*95)%H;ctx.save();ctx.translate(x,y);ctx.rotate(clock+i);ctx.fillStyle='#efb6a873';ctx.beginPath();ctx.ellipse(0,0,4,2,0,0,7);ctx.fill();ctx.restore()}}
+for(let i=0;i<8;i++){const x=((i*271-scroll)%W+W)%W,y=(clock*16+i*95)%H;ctx.save();ctx.translate(x,y);ctx.rotate(clock+i);ctx.fillStyle='#efb6a873';ctx.beginPath();ctx.ellipse(0,0,4,2,0,0,7);ctx.fill();ctx.restore()}}
 function hud(){document.querySelector('#collected').textContent=String(collected).padStart(2,'0');document.querySelector('#distance').textContent=Math.floor(dist)+' m';document.querySelector('#jumps').textContent='◆'.repeat(2-jumps)+'◇'.repeat(jumps)}
 
 
