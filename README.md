@@ -1,8 +1,8 @@
-# Lantern Hop
+# Devil Run
 
 Play: https://loserdenji.github.io/platformer-game/
 
-A pixel platformer. Guide a scarf-wearing fox across moonlit rooftops. Double-jump the gaps and gather glowing paper lanterns in an endless night run.
+A pixel platformer. Guide a devil runner across moonlit rooftops. Double-jump the gaps and gather glowing paper lanterns in an endless night run.
 
 ## Play
 
@@ -41,6 +41,8 @@ The game supports alternate looks. Add `?skin=xmas`, `?skin=space`, or `?skin=se
 
 Character sprite: "FreeChainsawman" by murasakiao (https://murasakiao.itch.io/chainsaw-man-sprite). Used under the asset's license (personal and commercial use, modification allowed; no redistribution or resale).
 
+Basic template: https://github.com/nexu-io/opengame/tree/main/templates/games/lantern-hop
+
 ## Deploy
 
-Pushes to `main` trigger the GitHub Pages deploy workflow. In the repo settings, set Pages source to **GitHub Actions**. The live URL is `https://loserdenji.github.io/platformer-game/`.
+Pushes to `main` trigger the GitHub Pages deploy workflow. In the repo settings, set Pages source to **GitHub Actions**. The live URL is `https://<owner>.github.io/platformer-game/`.
