@@ -52,3 +52,4 @@ Every change must keep the game playable on both desktop and mobile (touch scree
 - There is no build step. Edit `index.html` directly.
 - Keep all game logic in front-end code so it works on GitHub Pages.
 - The seeded map generator uses `?seed=N` to replay a layout. Keep that working.
+- Before creating any new art, inspect the existing asset packs in `assets/` (`chainsawman`, `apocalypse-character-pack`, `postapocalypse-asset-pack`) and reuse or adapt their sprites first.
